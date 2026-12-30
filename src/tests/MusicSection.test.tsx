@@ -1,95 +1,66 @@
-import { render, screen } from '@testing-library/react'
+import { render, screen, within } from '@testing-library/react'
 import { describe, it, expect } from 'vitest'
 import MusicSection from '../components/MusicSection'
+import StudioSection from '../components/StudioSection'
+import ReleasePage from '../components/ReleasePage'
+import { DISCOGRAPHY, FEATURED_RELEASE, RELEASES, releasePath } from '../data/releases'
 
-describe('MusicSection', () => {
-  it('renders the music section', () => {
-    render(<MusicSection />)
-    expect(screen.getByRole('region', { name: /music/i })).toBeInTheDocument()
-  })
-
-  it('renders Death Perception as released', () => {
-    render(<MusicSection />)
-    expect(screen.getByText(/death perception/i)).toBeInTheDocument()
-    expect(screen.getByText(/released/i)).toBeInTheDocument()
-  })
-
-  it('renders King Nightmare as coming soon', () => {
-    render(<MusicSection />)
-    expect(screen.getByText(/king nightmare/i)).toBeInTheDocument()
-    expect(screen.getByText(/coming soon/i)).toBeInTheDocument()
-  })
-
-  it('renders Spotify link', () => {
-    render(<MusicSection />)
-    expect(screen.getByRole('link', { name: /spotify/i })).toBeInTheDocument()
-  })
-
-  it('Spotify link points to correct artist URL', () => {
-    render(<MusicSection />)
-    const link = screen.getByRole('link', { name: /spotify/i })
-    expect(link).toHaveAttribute(
-      'href',
-      'https://open.spotify.com/artist/1mIPstqsyaiH144ohKX6Fp?si=I7ZFokOQRWSGJESkurxAsQ'
-    )
-  })
-
-  it('renders Apple Music link', () => {
-    render(<MusicSection />)
-    expect(screen.getByRole('link', { name: /apple music/i })).toBeInTheDocument()
-  })
-
-  it('Apple Music link points to correct artist URL', () => {
-    render(<MusicSection />)
-    const link = screen.getByRole('link', { name: /apple music/i })
-    expect(link).toHaveAttribute(
-      'href',
-      'https://music.apple.com/us/artist/jackson-yandell/1737699772'
-    )
-  })
-
-  it('renders YouTube link', () => {
-    render(<MusicSection />)
-    expect(screen.getByRole('link', { name: /youtube/i })).toBeInTheDocument()
-  })
-
-  it('renders Instagram link', () => {
-    render(<MusicSection />)
-    expect(screen.getByRole('link', { name: /instagram/i })).toBeInTheDocument()
-  })
-
-  it('renders TikTok link', () => {
-    render(<MusicSection />)
-    expect(screen.getByRole('link', { name: /tiktok/i })).toBeInTheDocument()
-  })
-
-  it('TikTok link points to correct profile URL', () => {
-    render(<MusicSection />)
-    const link = screen.getByRole('link', { name: /tiktok/i })
-    expect(link).toHaveAttribute('href', 'https://www.tiktok.com/@jackson.yandell')
-  })
-
-  it('renders Facebook link', () => {
-    render(<MusicSection />)
-    expect(screen.getByRole('link', { name: /facebook/i })).toBeInTheDocument()
-  })
-
-  it('renders Linktree link', () => {
-    render(<MusicSection />)
-    expect(screen.getByRole('link', { name: /linktree/i })).toBeInTheDocument()
-  })
-
-  it('King Nightmare card renders artwork image instead of placeholder', () => {
+describe('Music section', () => {
+  it('lists all eight published singles with official artwork and permanent detail links', () => {
     const { container } = render(<MusicSection />)
-    const knCard = container.querySelector('.album-card--coming-soon')
-    expect(knCard?.querySelector('img')).toBeInTheDocument()
-    expect(knCard?.querySelector('.album-artwork-placeholder')).not.toBeInTheDocument()
+    const catalog = within(screen.getByRole('region', { name: 'Discography' }))
+    expect(container.querySelectorAll('.album-card img')).toHaveLength(8)
+    for (const release of DISCOGRAPHY) {
+      expect(catalog.getByRole('link', { name: new RegExp(release.title.split(' (')[0].replace('?', '\\?'), 'i') }))
+        .toHaveAttribute('href', releasePath(release))
+    }
+    for (const release of DISCOGRAPHY) {
+      expect(catalog.getByRole('link', { name: (name) => name.startsWith(release.title) }).querySelector('img'))
+        .toHaveAttribute('src', release.artwork.src)
+    }
+    expect(catalog.queryByText('The Last Night')).not.toBeInTheDocument()
+    expect(catalog.queryByText('King Nightmare')).not.toBeInTheDocument()
   })
 
-  it('Death Perception card renders artwork image instead of placeholder', () => {
-    const { container } = render(<MusicSection />)
-    const dpCard = container.querySelector('.album-card--released')
-    expect(dpCard?.querySelector('img')).toBeInTheDocument()
-    expect(dpCard?.querySelector('.album-artwork-placeholder')).not.toBeInTheDocument()
+  it('orders recordings by newest release date', () => {
+    render(<MusicSection />)
+    const headings = screen.getAllByRole('heading', { level: 3 }).map((item) => item.textContent)
+    expect(headings.slice(0, 8)).toEqual([
+      'We Are One', 'Death Perception (feat. Paul Renna)', 'One More Hello', 'Smoke',
+      'High Tide', 'What Do You Know? (GnL)', 'Hide Away', "King's Horses",
+    ])
+  })
+
+  it('provides the verified artist streaming destinations', () => {
+    render(<MusicSection />)
+    expect(screen.getByRole('link', { name: 'Spotify' })).toHaveAttribute('href', 'https://open.spotify.com/artist/1mIPstqsyaiH144ohKX6Fp')
+    expect(screen.getByRole('link', { name: 'Apple Music' })).toHaveAttribute('href', 'https://music.apple.com/us/artist/jackson-yandell/1737699772')
+    expect(screen.getByRole('link', { name: 'Amazon Music' })).toHaveAttribute('href', 'https://music.amazon.com/artists/B0CYYSGXSW/jackson-yandell')
+  })
+
+  it('publishes the studio update separately without a release date', () => {
+    const { container } = render(<StudioSection />)
+    expect(screen.getByRole('heading', { name: 'King Nightmare' })).toBeInTheDocument()
+    expect(screen.getByText('In production')).toBeInTheDocument()
+    expect(screen.getByRole('img', { name: 'King Nightmare project artwork' })).toHaveAttribute('src', '/artwork/king-nightmare.jpg')
+    expect(container.querySelector('time')).not.toBeInTheDocument()
+  })
+
+  it('keeps distributor-verified songwriting credits across the catalog', () => {
+    expect(RELEASES.every((release) => release.credits?.songwriters?.length)).toBe(true)
+    const release = RELEASES.find(({ slug }) => slug === 'what-do-you-know-gnl')!
+    render(<ReleasePage release={release} />)
+    expect(screen.getByText('Chris Jackson and Jay Yandell')).toBeInTheDocument()
+  })
+
+  it('shows the documented credits and the campaign teaser on the upcoming single page', () => {
+    render(<ReleasePage release={FEATURED_RELEASE} />)
+    expect(screen.getByRole('heading', { name: 'Credits' })).toBeInTheDocument()
+    expect(screen.getByText('December 31, 2026').parentElement).toHaveTextContent(/^Coming December 31, 2026$/)
+    expect(screen.getByText('Guitars')).toBeInTheDocument()
+    expect(screen.getByText('Vocals')).toBeInTheDocument()
+    expect(screen.getByRole('link', { name: /release teaser/i })).toHaveAttribute(
+      'href', 'https://www.youtube.com/shorts/OKD1g7WGPc0',
+    )
   })
 })

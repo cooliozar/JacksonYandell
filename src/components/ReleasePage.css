@@ -1,0 +1,72 @@
+.release-page {
+  padding: 7rem 0 5rem;
+  background: radial-gradient(ellipse at top right, #171c24 0, transparent 55%), #0a0a0a;
+}
+
+.back-link {
+  display: inline-block;
+  margin-bottom: 1.6rem;
+  color: #ddc081;
+  text-underline-offset: .25em;
+}
+
+.release-layout {
+  display: grid;
+  gap: 1.7rem;
+  align-items: center;
+}
+
+.release-detail h1 {
+  font-weight: 400;
+  font-size: clamp(2.85rem, 6.7vw, 6.25rem);
+  line-height: 1;
+  letter-spacing: -.045em;
+  margin: .65rem 0 .85rem;
+  text-wrap: balance;
+}
+
+.release-cover {
+  width: min(100%, 30rem);
+}
+
+.release-description {
+  margin-bottom: 1.25rem;
+  max-width: 45ch;
+}
+
+.release-credits, .release-videos {
+  margin-top: clamp(2.4rem, 6vw, 4.2rem);
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--border);
+}
+
+.release-credits dl {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(auto-fit, minmax(min(13rem, 100%), 1fr));
+  margin: 1.25rem 0 0;
+}
+
+.release-credits dt {
+  color: #ddc081;
+  font-size: .72rem;
+  font-weight: 650;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+}
+
+.release-credits dd {
+  margin: .25rem 0 0;
+  color: var(--color-white);
+}
+
+@media (min-width: 700px) {
+  .release-layout {
+    grid-template-columns: minmax(0, 1fr) minmax(0, .8fr);
+    gap: 3rem;
+  }
+
+  .release-cover {
+    justify-self: end;
+  }
+}

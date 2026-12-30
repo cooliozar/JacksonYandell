@@ -1,63 +1,39 @@
-import { render, screen } from '@testing-library/react'
+import { fireEvent, render, screen } from '@testing-library/react'
 import { describe, it, expect } from 'vitest'
 import Header from '../components/Header'
 
 describe('Header', () => {
-  it('renders the header element', () => {
+  it('provides native links to all active homepage sections', () => {
     render(<Header />)
     expect(screen.getByRole('banner')).toBeInTheDocument()
+    for (const section of ['Music', 'Videos', 'About', 'Studio', 'Contact']) {
+      expect(screen.getByRole('link', { name: section })).toHaveAttribute('href', `#${section.toLowerCase()}`)
+    }
+    expect(screen.getByRole('link', { name: 'Jackson Yandell — Home' })).toHaveAttribute('href', '/')
   })
 
-  it('renders Jackson Yandell brand name', () => {
+  it('shows the brand mark and visible name in the home link', () => {
     render(<Header />)
-    expect(screen.getByText(/jackson yandell/i)).toBeInTheDocument()
+    const home = screen.getByRole('link', { name: 'Jackson Yandell — Home' })
+    expect(home).toHaveTextContent('Jackson Yandell')
+    expect(home.querySelector('img')).toHaveAttribute('src', expect.stringContaining('JacksonYandellLogo.webp'))
   })
 
-  it('renders Music navigation link', () => {
-    render(<Header />)
-    const link = screen.getByRole('link', { name: /music/i })
-    expect(link).toBeInTheDocument()
-    expect(link).toHaveAttribute('href', '#music')
+  it('links to homepage sections from detail pages', () => {
+    render(<Header home={false} />)
+    expect(screen.getByRole('link', { name: 'Music' })).toHaveAttribute('href', '/#music')
   })
 
-  it('renders About navigation link', () => {
+  it('closes mobile navigation by link or Escape and returns focus after Escape', () => {
     render(<Header />)
-    const link = screen.getByRole('link', { name: /about/i })
-    expect(link).toBeInTheDocument()
-    expect(link).toHaveAttribute('href', '#about')
-  })
-
-  it('renders Photos navigation link', () => {
-    render(<Header />)
-    const link = screen.getByRole('link', { name: /photos/i })
-    expect(link).toBeInTheDocument()
-    expect(link).toHaveAttribute('href', '#photos')
-  })
-
-  it('renders Videos navigation link', () => {
-    render(<Header />)
-    const link = screen.getByRole('link', { name: /videos/i })
-    expect(link).toBeInTheDocument()
-    expect(link).toHaveAttribute('href', '#videos')
-  })
-
-  it('renders Contact navigation link', () => {
-    render(<Header />)
-    const link = screen.getByRole('link', { name: /contact/i })
-    expect(link).toBeInTheDocument()
-    expect(link).toHaveAttribute('href', '#contact')
-  })
-
-  it('renders a nav element with smooth-scroll anchor links', () => {
-    render(<Header />)
-    const nav = screen.getByRole('navigation')
-    expect(nav).toBeInTheDocument()
-  })
-
-  it('renders brand logo image in header', () => {
-    render(<Header />)
-    const logo = screen.getByAltText(/^jackson yandell$/i)
-    expect(logo).toBeInTheDocument()
-    expect(screen.getByRole('banner')).toContainElement(logo)
+    const menu = screen.getByLabelText('Toggle navigation')
+    fireEvent.click(menu)
+    expect(menu).toHaveAttribute('aria-expanded', 'true')
+    fireEvent.click(screen.getByRole('link', { name: 'Music' }))
+    expect(menu).toHaveAttribute('aria-expanded', 'false')
+    fireEvent.click(menu)
+    fireEvent.keyDown(screen.getByRole('link', { name: 'Videos' }), { key: 'Escape' })
+    expect(menu).toHaveAttribute('aria-expanded', 'false')
+    expect(menu).toHaveFocus()
   })
 })

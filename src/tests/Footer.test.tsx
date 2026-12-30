@@ -3,19 +3,8 @@ import { describe, it, expect } from 'vitest'
 import Footer from '../components/Footer'
 
 describe('Footer', () => {
-  it('renders the footer element', () => {
+  it('credits Jackson Yandell in the site footer', () => {
     render(<Footer />)
-    expect(screen.getByRole('contentinfo')).toBeInTheDocument()
-  })
-
-  it('renders copyright text', () => {
-    render(<Footer />)
-    expect(screen.getByText(/jackson yandell/i)).toBeInTheDocument()
-  })
-
-  it('renders current year in copyright', () => {
-    render(<Footer />)
-    const year = new Date().getFullYear().toString()
-    expect(screen.getByText(new RegExp(year))).toBeInTheDocument()
+    expect(screen.getByRole('contentinfo')).toHaveTextContent('© Jackson Yandell. All rights reserved.')
   })
 })

@@ -39,9 +39,10 @@ const TICKS = Array.from({ length: 60 }, (_, i) => ({
 
 function polarToXY(r: number, clockDeg: number) {
   const rad = (clockDeg * Math.PI) / 180
+  // Match static markup across build hosts and browser math implementations.
   return {
-    x: CX + r * Math.sin(rad),
-    y: CY - r * Math.cos(rad),
+    x: (CX + r * Math.sin(rad)).toFixed(4),
+    y: (CY - r * Math.cos(rad)).toFixed(4),
   }
 }
 

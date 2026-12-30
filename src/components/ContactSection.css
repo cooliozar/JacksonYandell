@@ -13,26 +13,11 @@
   font-size: 0.75rem;
   letter-spacing: 0.2em;
   text-transform: uppercase;
-  color: rgba(192, 192, 192, 0.4);
+  color: #beb6a8;
   margin-bottom: 1.5rem;
 }
 
-.contact-email-row {
-  display: flex;
-  flex-direction: column;
-  gap: 0.25rem;
-  margin-bottom: 1.5rem;
-}
-
-.contact-email-label {
-  font-size: 0.6875rem;
-  letter-spacing: 0.15em;
-  text-transform: uppercase;
-  color: var(--color-gold);
-  opacity: 0.7;
-}
-
-.contact-email-link {
+.contact-channel-link {
   color: var(--color-silver);
   text-decoration: none;
   font-size: 0.9375rem;
@@ -41,15 +26,15 @@
   border-bottom: 1px solid rgba(192, 192, 192, 0.1);
   padding-bottom: 0.25rem;
   display: inline-block;
+  overflow-wrap: anywhere;
 }
 
-.contact-email-link:hover {
+.contact-channel-link:hover {
   color: var(--color-gold);
   border-bottom-color: rgba(180, 150, 80, 0.4);
 }
 
 .contact-social-links.social-links {
-  flex-direction: column;
   gap: 0.5rem;
 }
 
