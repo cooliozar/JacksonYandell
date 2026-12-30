@@ -14,6 +14,10 @@ describe('Music section', () => {
       expect(catalog.getByRole('link', { name: new RegExp(release.title.split(' (')[0].replace('?', '\\?'), 'i') }))
         .toHaveAttribute('href', releasePath(release))
     }
+    for (const release of DISCOGRAPHY) {
+      expect(catalog.getByRole('link', { name: (name) => name.startsWith(release.title) }).querySelector('img'))
+        .toHaveAttribute('src', release.artwork.src)
+    }
     expect(catalog.queryByText('The Last Night')).not.toBeInTheDocument()
     expect(catalog.queryByText('King Nightmare')).not.toBeInTheDocument()
   })
@@ -38,6 +42,7 @@ describe('Music section', () => {
     const { container } = render(<StudioSection />)
     expect(screen.getByRole('heading', { name: 'King Nightmare' })).toBeInTheDocument()
     expect(screen.getByText('In production')).toBeInTheDocument()
+    expect(screen.getByRole('img', { name: 'King Nightmare project artwork' })).toHaveAttribute('src', '/artwork/king-nightmare.jpg')
     expect(container.querySelector('time')).not.toBeInTheDocument()
   })
 
@@ -45,12 +50,13 @@ describe('Music section', () => {
     expect(RELEASES.every((release) => release.credits?.songwriters?.length)).toBe(true)
     const release = RELEASES.find(({ slug }) => slug === 'what-do-you-know-gnl')!
     render(<ReleasePage release={release} />)
-    expect(screen.getByText('Chris Jackson and Kevin Jay Yandell')).toBeInTheDocument()
+    expect(screen.getByText('Chris Jackson and Jay Yandell')).toBeInTheDocument()
   })
 
   it('shows the documented credits and the campaign teaser on the upcoming single page', () => {
     render(<ReleasePage release={FEATURED_RELEASE} />)
     expect(screen.getByRole('heading', { name: 'Credits' })).toBeInTheDocument()
+    expect(screen.getByText('December 31, 2026').parentElement).toHaveTextContent(/^Coming December 31, 2026$/)
     expect(screen.getByText('Guitars')).toBeInTheDocument()
     expect(screen.getByText('Vocals')).toBeInTheDocument()
     expect(screen.getByRole('link', { name: /release teaser/i })).toHaveAttribute(

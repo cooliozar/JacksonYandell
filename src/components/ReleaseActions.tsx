@@ -4,8 +4,9 @@ import type { Release } from '../data/releases'
 export function ReleaseStatus({ release }: { release: Release }) {
   return (
     <p className="release-status">
-      {release.publication.status === 'released' ? 'Out Now' : 'Available'}
-      <span aria-hidden="true"> / </span>
+      {release.publication.status === 'released' ? (
+        <>Out Now<span aria-hidden="true"> / </span></>
+      ) : 'Coming '}
       <time dateTime={release.releaseDate}>{formatReleaseDate(release.releaseDate)}</time>
     </p>
   )

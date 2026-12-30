@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest'
+import { render } from '../entry-server'
 import { renderHead, renderSitemap } from '../data/metadata'
 import { getPage, INDEXABLE_PATHS } from '../data/routes'
 
@@ -17,5 +18,16 @@ describe('Static page metadata', () => {
     expect(sitemap.match(/<loc>/g)).toHaveLength(10)
     expect(sitemap).not.toContain('/404')
     expect(renderHead(getPage('/missing'))).toContain('content="noindex"')
+  })
+
+  it('uses Jay Yandell in artist and recording structured data', () => {
+    expect(renderHead(getPage('/'))).toContain('"@type":"Person","name":"Jay Yandell"')
+    expect(renderHead(getPage('/releases/what-do-you-know-gnl')))
+      .toContain('"@type":"Person","name":"Jay Yandell"')
+  })
+
+  it.each(INDEXABLE_PATHS)('omits the former display name in public HTML for %s', (path) => {
+    const { head, body } = render(path)
+    expect(head + body).not.toMatch(/\bKevin\b/i)
   })
 })

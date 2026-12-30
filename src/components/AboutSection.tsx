@@ -13,14 +13,14 @@ export default function AboutSection() {
           <p className="about-lead">{ARTIST.description}</p>
           <p>
             Their first songs took shape when they lived two streets apart and recorded
-            together on a single-track cassette recorder. Chris plays guitar and Kevin sings.
+            together on a single-track cassette recorder. Chris plays guitar and Jay sings.
             They write and produce together, including their single The Last Night.
           </p>
         </div>
         <figure className="artist-photo art-frame" id="photos">
           <img
             src="/artwork/jackson-yandell.webp"
-            alt="Chris Jackson and Kevin Yandell seated on a red sofa"
+            alt="Chris Jackson and Jay Yandell seated on a red sofa"
             width={400}
             height={400}
             loading="lazy"

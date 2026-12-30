@@ -18,7 +18,19 @@ The Apple Music artist catalog returned nine Jackson Yandell singles. The offici
 
 The Last Night has a working [HyperFollow pre-save and iTunes preorder](https://distrokid.com/hyperfollow/jacksonyandell/the-last-night). Its [Apple storefront listing](https://music.apple.com/us/album/the-last-night-single/6846916913) showed the release date and a preview. DistroKid reports UPC `722032631600` and ISRC `QTAJJ2696482`. The website uses the confirmed date and pre-release CTA while full public streaming remains unverified.
 
-The website uses the authenticated DistroKid track credits for all nine singles and preserves the credited names Kevin Yandell, Jay Yandell, and Kevin Jay Yandell as each record lists them. Hide Away, King’s Horses, and What Do You Know? (GnL) have songwriter entries only in the verified records.
+The website standardizes the artist’s public name as Jay Yandell. The distributor spellings below are internal provenance recorded before the public display change. Hide Away, King’s Horses, and What Do You Know? (GnL) have songwriter entries only in the verified records.
+
+| Release | Original DistroKid spelling and role |
+| --- | --- |
+| The Last Night | Kevin Yandell — songwriter, producer, vocals |
+| We Are One | Kevin Yandell — songwriter, vocals, mixing engineer |
+| Death Perception (feat. Paul Renna) | Jay Yandell — vocal accompaniment, co-executive producer |
+| One More Hello | Kevin Yandell — songwriter. Jay Yandell — bass, executive producer. |
+| Smoke | Jay Yandell — songwriter, piano |
+| High Tide | Kevin Yandell — songwriter, bass, co-executive producer |
+| What Do You Know? (GnL) | Kevin Jay Yandell — songwriter |
+| Hide Away | Jay Yandell — songwriter |
+| King's Horses | Jay Yandell — songwriter |
 
 ## Public media
 
@@ -26,7 +38,7 @@ The website uses the authenticated DistroKid track credits for all nine singles 
 | --- | --- |
 | The Last Night cover | Studio SSD, Jackson Yandell Studio release prep, `The Last Night Song Art.jpg`. The distributor review identifies Chris’s approved attachment. The deployed 1080 × 1080 JPEG is byte-identical to the approved file with SHA-256 `23865b285d92561d0f48725f40e33f52c9238134f83b1f9f1bda97534f99fdfd`. |
 | Other singles’ cover art | Each single’s official Apple Music artwork at 640 × 640. Apple Music product pages in the release model identify the source records. |
-| The Last Night campaign teaser | A public Short from the official Jackson Yandell channel, matched visually to the artist’s local Promo 2 framing review. The site links to the Short and uses its published thumbnail. [Release teaser](https://www.youtube.com/shorts/OKD1g7WGPc0) |
+| The Last Night campaign teaser | A public Short from the official Jackson Yandell channel, matched visually to the artist’s local Promo 2 framing review. The site links to the Short and uses a 1080 × 608 crop of the matching branded frame at 00:06 in the artist-owned Dropbox export `The Last Night Promo 2 - Universal Social Safe.mp4`. [Release teaser](https://www.youtube.com/shorts/OKD1g7WGPc0) |
 | Death Perception video | Public official music video, linked from the artist channel. The thumbnail is an optimized copy of the public poster in the starting website, preserving its top crop. [Official music video](https://www.youtube.com/watch?v=JHPovC2WNhU) |
 | Artist portrait | WebP copy of the photograph published as the artist’s official Linktree profile image. [Jackson Yandell Linktree](https://linktr.ee/jacksonyandell) |
 | Artist logo and King Nightmare artwork | Optimized derivatives of the existing official website assets. The King Nightmare caption records its documented in-production status. |
@@ -36,3 +48,10 @@ The Studio SSD and Dropbox contain campaign work and masters, including multiple
 ## Profiles
 
 The official Linktree cross-links YouTube, Instagram, TikTok, Facebook, and X. Safari confirmed the Threads address resolves to `threads.com` and the Amazon US catalog resolves to artist ID `B0CYYSGXSW`. The older Amazon ID redirects to it in the US. Instagram and Facebook’s public HTML titles both identify Jackson Yandell and agree with the artist’s official Linktree. [Official Linktree](https://linktr.ee/jacksonyandell) · [Threads](https://www.threads.com/@jacksonyandell)
+
+
+## Final pre-release verification
+
+The official artist channel’s Videos and Shorts tabs list Death Perception as the only upload identified as a full official music video. One More Hello, High Tide, and the We Are One Shorts are release promotions. The Last Night remains represented by the existing public campaign teaser. [Official artist channel](https://www.youtube.com/@JacksonYandell/videos)
+
+Both contact links use the intended mailto destinations. Both authoritative Cloudflare nameservers and the Cloudflare and Google public resolvers returned no MX record for the domain. A targeted search of two connected mail accounts found no delivered message evidence for either address. Mailbox delivery remains unverified.

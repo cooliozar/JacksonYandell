@@ -8,42 +8,24 @@ describe('ContactSection', () => {
     expect(screen.getByRole('region', { name: /contact/i })).toBeInTheDocument()
   })
 
-  it('renders booking email', () => {
+  it.each([
+    'booking@jacksonyandell.com',
+    'media@jacksonyandell.com',
+  ])('links directly to %s', (address) => {
     render(<ContactSection />)
-    expect(
-      screen.getByRole('link', { name: /booking@jacksonyandell\.com/i })
-    ).toBeInTheDocument()
+    expect(screen.getByRole('link', { name: address })).toHaveAttribute('href', `mailto:${address}`)
   })
 
-  it('renders media email', () => {
+  it.each([
+    ['Threads', 'https://www.threads.com/@jacksonyandell'],
+    ['Instagram', 'https://www.instagram.com/jacksonyandell'],
+    ['TikTok', 'https://www.tiktok.com/@jackson.yandell'],
+    ['YouTube', 'https://www.youtube.com/@JacksonYandell'],
+    ['Facebook', 'https://www.facebook.com/JacksonYandellMusic'],
+    ['X', 'https://x.com/YandellJackson'],
+    ['Linktree', 'https://linktr.ee/jacksonyandell'],
+  ])('links to the official %s profile', (name, url) => {
     render(<ContactSection />)
-    expect(
-      screen.getByRole('link', { name: /media@jacksonyandell\.com/i })
-    ).toBeInTheDocument()
-  })
-
-  it('renders Threads social link', () => {
-    render(<ContactSection />)
-    expect(screen.getByRole('link', { name: /threads/i })).toBeInTheDocument()
-  })
-
-  it('renders Instagram social link', () => {
-    render(<ContactSection />)
-    expect(screen.getByRole('link', { name: /instagram/i })).toBeInTheDocument()
-  })
-
-  it('renders TikTok social link', () => {
-    render(<ContactSection />)
-    expect(screen.getByRole('link', { name: /tiktok/i })).toBeInTheDocument()
-  })
-
-  it('renders YouTube social link', () => {
-    render(<ContactSection />)
-    expect(screen.getByRole('link', { name: /youtube/i })).toBeInTheDocument()
-  })
-
-  it('renders Facebook social link', () => {
-    render(<ContactSection />)
-    expect(screen.getByRole('link', { name: /facebook/i })).toBeInTheDocument()
+    expect(screen.getByRole('link', { name })).toHaveAttribute('href', url)
   })
 })

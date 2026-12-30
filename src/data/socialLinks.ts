@@ -9,8 +9,8 @@ export interface SocialLink {
 export const ARTIST = {
   name: 'Jackson Yandell',
   site: 'https://www.jacksonyandell.com',
-  description: 'Jackson Yandell is the guitar-driven songwriting duo of lifelong friends Chris Jackson and Kevin Yandell.',
-  members: ['Chris Jackson', 'Kevin Yandell'],
+  description: 'Jackson Yandell is the guitar-driven songwriting duo of lifelong friends Chris Jackson and Jay Yandell.',
+  members: ['Chris Jackson', 'Jay Yandell'],
 } as const
 
 const verifiedOn = '2026-12-30'

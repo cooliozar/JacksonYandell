@@ -12,6 +12,13 @@ describe('Header', () => {
     expect(screen.getByRole('link', { name: 'Jackson Yandell — Home' })).toHaveAttribute('href', '/')
   })
 
+  it('shows the brand mark and visible name in the home link', () => {
+    render(<Header />)
+    const home = screen.getByRole('link', { name: 'Jackson Yandell — Home' })
+    expect(home).toHaveTextContent('Jackson Yandell')
+    expect(home.querySelector('img')).toHaveAttribute('src', expect.stringContaining('JacksonYandellLogo.webp'))
+  })
+
   it('links to homepage sections from detail pages', () => {
     render(<Header home={false} />)
     expect(screen.getByRole('link', { name: 'Music' })).toHaveAttribute('href', '/#music')

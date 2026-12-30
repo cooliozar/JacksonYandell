@@ -9,7 +9,9 @@ describe('Hero', () => {
     expect(screen.getByRole('region', { name: 'Featured release' })).toBeInTheDocument()
     expect(screen.getByRole('heading', { level: 1, name: 'The Last Night' })).toBeInTheDocument()
     expect(screen.getByAltText('The Last Night cover artwork')).toHaveAttribute('src', '/artwork/the-last-night.jpg')
-    expect(screen.getByText('December 31, 2026')).toHaveAttribute('datetime', '2026-12-31')
+    const date = screen.getByText('December 31, 2026')
+    expect(date).toHaveAttribute('datetime', '2026-12-31')
+    expect(date.parentElement).toHaveTextContent(/^Coming December 31, 2026$/)
   })
 
   it('links to HyperFollow and the permanent release page before confirmation', () => {

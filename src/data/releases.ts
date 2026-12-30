@@ -82,11 +82,11 @@ export const RELEASES: readonly Release[] = [
     releaseDate: '2026-12-31',
     artwork: { src: '/artwork/the-last-night.jpg', size: 1080 },
     credits: {
-      songwriters: ['Chris Jackson', 'Kevin Yandell'],
-      producers: ['Chris Jackson', 'Kevin Yandell'],
+      songwriters: ['Chris Jackson', 'Jay Yandell'],
+      producers: ['Chris Jackson', 'Jay Yandell'],
       performers: [
         { name: 'Chris Jackson', role: 'Guitars' },
-        { name: 'Kevin Yandell', role: 'Vocals' },
+        { name: 'Jay Yandell', role: 'Vocals' },
       ],
     },
     videos: [
@@ -112,12 +112,12 @@ export const RELEASES: readonly Release[] = [
     youtubeMusic('MPREb_x4X0otZMNnL'),
     amazon('B0HLCZWTGB'),
   ], {
-    songwriters: ['Kevin Yandell', 'Chris Jackson'],
+    songwriters: ['Jay Yandell', 'Chris Jackson'],
     performers: [
-      { name: 'Kevin Yandell', role: 'Vocals' },
+      { name: 'Jay Yandell', role: 'Vocals' },
       { name: 'Chris Jackson', role: 'Electric guitar' },
     ],
-    additional: [{ role: 'Mixing engineers', names: ['Chris Jackson', 'Kevin Yandell'] }],
+    additional: [{ role: 'Mixing engineers', names: ['Chris Jackson', 'Jay Yandell'] }],
   }),
   {
     ...single('death-perception', 'Death Perception (feat. Paul Renna)', '2025-12-25', [
@@ -152,7 +152,7 @@ export const RELEASES: readonly Release[] = [
     apple('one-more-hello-single/1821700609'),
     youtubeMusic('MPREb_00E9kAi7KbX'),
   ], {
-    songwriters: ['Chris Jackson', 'Kevin Yandell'],
+    songwriters: ['Chris Jackson', 'Jay Yandell'],
     performers: [
       { name: 'Chris Jackson', role: 'Electric guitar' },
       { name: 'Jay Yandell', role: 'Bass' },
@@ -178,14 +178,14 @@ export const RELEASES: readonly Release[] = [
     youtubeMusic('MPREb_vf16IID7yXI'),
     amazon('B0DVQCSXLM'),
   ], {
-    songwriters: ['Chris Jackson', 'Kevin Yandell'],
+    songwriters: ['Chris Jackson', 'Jay Yandell'],
     performers: [
-      { name: 'Kevin Yandell', role: 'Bass' },
+      { name: 'Jay Yandell', role: 'Bass' },
       { name: 'Chris Jackson', role: 'Electric guitar' },
     ],
     additional: [
       { role: 'Engineer', names: ['Chris Jackson'] },
-      { role: 'Co-executive producer', names: ['Kevin Yandell'] },
+      { role: 'Co-executive producer', names: ['Jay Yandell'] },
     ],
   }),
   single('what-do-you-know-gnl', 'What Do You Know? (GnL)', '2024-08-23', [
@@ -194,7 +194,7 @@ export const RELEASES: readonly Release[] = [
     youtubeMusic('MPREb_YVcehmKDpOH'),
     amazon('B0DBGLLCXJ'),
   ], {
-    songwriters: ['Chris Jackson', 'Kevin Jay Yandell'],
+    songwriters: ['Chris Jackson', 'Jay Yandell'],
   }),
   single('hide-away', 'Hide Away', '2024-04-26', [
     spotify('4xZj54q2H2lWeoivuyrazX'),
