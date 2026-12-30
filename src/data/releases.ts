@@ -62,12 +62,14 @@ function single(
   title: string,
   releaseDate: string,
   links: [PlatformLink, ...PlatformLink[]],
+  credits: Credits,
 ): Release {
   return {
     slug,
     title,
     releaseDate,
     artwork: { src: `/artwork/${slug}.jpg`, size: 640 },
+    credits,
     metadataVerifiedOn: verifiedOn,
     publication: { status: 'released', availabilityVerifiedOn: verifiedOn, links },
   }
@@ -104,30 +106,26 @@ export const RELEASES: readonly Release[] = [
       preSaveUrl: 'https://distrokid.com/hyperfollow/jacksonyandell/the-last-night',
     },
   },
-  {
-    ...single('we-are-one', 'We Are One', '2026-10-17', [
-      spotify('5MjkRS6SFquNlRM9b6GkMU'),
-      apple('we-are-one-single/6817242513'),
-      youtubeMusic('MPREb_x4X0otZMNnL'),
-      amazon('B0HLCZWTGB'),
-    ]),
-    credits: {
-      songwriters: ['Chris Jackson', 'Kevin Yandell'],
-      performers: [
-        { name: 'Chris Jackson', role: 'Electric guitar' },
-        { name: 'Kevin Yandell', role: 'Vocals' },
-      ],
-      additional: [{ role: 'Mixing engineers', names: ['Chris Jackson', 'Kevin Yandell'] }],
-    },
-  },
+  single('we-are-one', 'We Are One', '2026-10-17', [
+    spotify('5MjkRS6SFquNlRM9b6GkMU'),
+    apple('we-are-one-single/6817242513'),
+    youtubeMusic('MPREb_x4X0otZMNnL'),
+    amazon('B0HLCZWTGB'),
+  ], {
+    songwriters: ['Kevin Yandell', 'Chris Jackson'],
+    performers: [
+      { name: 'Kevin Yandell', role: 'Vocals' },
+      { name: 'Chris Jackson', role: 'Electric guitar' },
+    ],
+    additional: [{ role: 'Mixing engineers', names: ['Chris Jackson', 'Kevin Yandell'] }],
+  }),
   {
     ...single('death-perception', 'Death Perception (feat. Paul Renna)', '2025-12-25', [
       spotify('2Izz8bV4gPlXxEUPHzablm'),
       apple('death-perception-feat-paul-renna-single/1849041857'),
       youtubeMusic('MPREb_elgAHemuY9s'),
       amazon('B0FXN93HYP'),
-    ]),
-    credits: {
+    ], {
       songwriters: ['Chris Jackson'],
       performers: [
         { name: 'Chris Jackson', role: 'Acoustic guitar' },
@@ -135,7 +133,7 @@ export const RELEASES: readonly Release[] = [
         { name: 'Jay Yandell', role: 'Vocal accompaniment' },
       ],
       additional: [{ role: 'Co-executive producer', names: ['Jay Yandell'] }],
-    },
+    }),
     videos: [
       {
         title: 'Death Perception — Official Music Video',
@@ -153,37 +151,67 @@ export const RELEASES: readonly Release[] = [
     spotify('4iWPmG9u16VUww7TuGUfOS'),
     apple('one-more-hello-single/1821700609'),
     youtubeMusic('MPREb_00E9kAi7KbX'),
-  ]),
+  ], {
+    songwriters: ['Chris Jackson', 'Kevin Yandell'],
+    performers: [
+      { name: 'Chris Jackson', role: 'Electric guitar' },
+      { name: 'Jay Yandell', role: 'Bass' },
+    ],
+    additional: [{ role: 'Executive producers', names: ['Jay Yandell', 'Chris Jackson'] }],
+  }),
   single('smoke', 'Smoke', '2025-04-11', [
     spotify('7508cNjk2Pb7w92Y0GLZ26'),
     apple('smoke-single/1807673323'),
     youtubeMusic('MPREb_rdijoaI8o9S'),
     amazon('B0F49VRWBK'),
-  ]),
+  ], {
+    songwriters: ['Jay Yandell', 'Chris Jackson'],
+    performers: [
+      { name: 'Chris Jackson', role: 'Acoustic guitar' },
+      { name: 'Jay Yandell', role: 'Piano' },
+    ],
+    additional: [{ role: 'Mastering engineer', names: ['Chris Jackson'] }],
+  }),
   single('high-tide', 'High Tide', '2025-02-28', [
     spotify('1uq4UsRIlq53ujo6opW1A9'),
     apple('high-tide-single/1794301139'),
     youtubeMusic('MPREb_vf16IID7yXI'),
     amazon('B0DVQCSXLM'),
-  ]),
+  ], {
+    songwriters: ['Chris Jackson', 'Kevin Yandell'],
+    performers: [
+      { name: 'Kevin Yandell', role: 'Bass' },
+      { name: 'Chris Jackson', role: 'Electric guitar' },
+    ],
+    additional: [
+      { role: 'Engineer', names: ['Chris Jackson'] },
+      { role: 'Co-executive producer', names: ['Kevin Yandell'] },
+    ],
+  }),
   single('what-do-you-know-gnl', 'What Do You Know? (GnL)', '2024-08-23', [
     spotify('3jVy1XR5IBgsH1ywDqRqaA'),
     apple('what-do-you-know-gnl-single/1760339119'),
     youtubeMusic('MPREb_YVcehmKDpOH'),
     amazon('B0DBGLLCXJ'),
-  ]),
+  ], {
+    songwriters: ['Chris Jackson', 'Kevin Jay Yandell'],
+  }),
   single('hide-away', 'Hide Away', '2024-04-26', [
     spotify('4xZj54q2H2lWeoivuyrazX'),
     apple('hide-away-single/1739906889'),
     youtubeMusic('MPREb_eFvmX3CW0pK'),
     amazon('B0CZZTFYX4'),
-  ]),
+  ], {
+    songwriters: ['Chris Jackson', 'Jay Yandell'],
+  }),
   single('kings-horses', "King's Horses", '2024-04-26', [
     spotify('6zIm3dNJTfvUG706Msn29E'),
     apple('kings-horses-single/1737712306'),
     youtubeMusic('MPREb_UNE0oQwqhA0'),
     amazon('B0CYZJMSPN'),
-  ]),
+  ], {
+    songwriters: ['Chris Jackson', 'Jay Yandell'],
+  }),
 ]
 
 const campaign = { featuredSlug: 'the-last-night' } as const

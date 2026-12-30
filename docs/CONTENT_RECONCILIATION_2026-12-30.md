@@ -2,7 +2,7 @@
 
 ## Releases
 
-The Apple Music artist catalog returned nine Jackson Yandell singles. The official YouTube Music discography exposed all eight previously released singles. Spotify and the US Amazon artist listing supplied additional release-specific links. The authenticated DistroKid account corroborated The Last Night, We Are One, and Death Perception. The live site model contains the verified outbound destinations. [Apple Music catalog](https://music.apple.com/us/artist/jackson-yandell/1737699772) · [Spotify discography](https://open.spotify.com/artist/1mIPstqsyaiH144ohKX6Fp/discography/all) · [YouTube Music catalog](https://music.youtube.com/channel/UCjdUGF0kVgZvYM4LI65UJ4w) · [Amazon Music US](https://music.amazon.com/artists/B0CYYSGXSW/jackson-yandell)
+The Apple Music artist catalog returned nine Jackson Yandell singles. The official YouTube Music discography exposed all eight previously released singles. Spotify and the US Amazon artist listing supplied additional release-specific links. The authenticated DistroKid track credits corroborated all nine titles and supplied the credited names and roles. The live site model contains the verified outbound destinations. [Apple Music catalog](https://music.apple.com/us/artist/jackson-yandell/1737699772) · [Spotify discography](https://open.spotify.com/artist/1mIPstqsyaiH144ohKX6Fp/discography/all) · [YouTube Music catalog](https://music.youtube.com/channel/UCjdUGF0kVgZvYM4LI65UJ4w) · [Amazon Music US](https://music.amazon.com/artists/B0CYYSGXSW/jackson-yandell)
 
 | Release | Date | Evidence |
 | --- | --- | --- |
@@ -18,7 +18,7 @@ The Apple Music artist catalog returned nine Jackson Yandell singles. The offici
 
 The Last Night has a working [HyperFollow pre-save and iTunes preorder](https://distrokid.com/hyperfollow/jacksonyandell/the-last-night). Its [Apple storefront listing](https://music.apple.com/us/album/the-last-night-single/6846916913) showed the release date and a preview. DistroKid reports UPC `722032631600` and ISRC `QTAJJ2696482`. The website uses the confirmed date and pre-release CTA while full public streaming remains unverified.
 
-The authenticated track credits supplied the website credits for The Last Night, We Are One, and Death Perception. Death Perception credits Jay Yandell under that name. Unverified contribution details for the remaining singles are omitted from their pages.
+The website uses the authenticated DistroKid track credits for all nine singles and preserves the credited names Kevin Yandell, Jay Yandell, and Kevin Jay Yandell as each record lists them. Hide Away, King’s Horses, and What Do You Know? (GnL) have songwriter entries only in the verified records.
 
 ## Public media
 

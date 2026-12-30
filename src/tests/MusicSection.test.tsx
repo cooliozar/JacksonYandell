@@ -3,7 +3,7 @@ import { describe, it, expect } from 'vitest'
 import MusicSection from '../components/MusicSection'
 import StudioSection from '../components/StudioSection'
 import ReleasePage from '../components/ReleasePage'
-import { DISCOGRAPHY, FEATURED_RELEASE, releasePath } from '../data/releases'
+import { DISCOGRAPHY, FEATURED_RELEASE, RELEASES, releasePath } from '../data/releases'
 
 describe('Music section', () => {
   it('lists all eight published singles with official artwork and permanent detail links', () => {
@@ -39,6 +39,13 @@ describe('Music section', () => {
     expect(screen.getByRole('heading', { name: 'King Nightmare' })).toBeInTheDocument()
     expect(screen.getByText('In production')).toBeInTheDocument()
     expect(container.querySelector('time')).not.toBeInTheDocument()
+  })
+
+  it('keeps distributor-verified songwriting credits across the catalog', () => {
+    expect(RELEASES.every((release) => release.credits?.songwriters?.length)).toBe(true)
+    const release = RELEASES.find(({ slug }) => slug === 'what-do-you-know-gnl')!
+    render(<ReleasePage release={release} />)
+    expect(screen.getByText('Chris Jackson and Kevin Jay Yandell')).toBeInTheDocument()
   })
 
   it('shows the documented credits and the campaign teaser on the upcoming single page', () => {
