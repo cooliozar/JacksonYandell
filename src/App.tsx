@@ -31,6 +31,16 @@ export default function App({ pathname = '/' }: { pathname?: string }) {
           </>
         )}
         {page.kind === 'release' && <ReleasePage release={page.release} />}
+        {page.kind === 'privacy' && (
+          <article className="release-page">
+            <div className="section-inner release-detail">
+              <h1>Privacy</h1>
+              <p>This site has no sign-up form, user account or visitor analytics script. The host may process connection details and request logs to deliver and secure the site.</p>
+              <p>Streaming, video, pre-save and social links open third-party services. Review their privacy practices before sharing information or connecting an account.</p>
+              <p>For contact channels, see <a href="/#contact">Contact</a>.</p>
+            </div>
+          </article>
+        )}
         {page.kind === 'not-found' && (
           <div className="release-page">
             <div className="section-inner release-detail">

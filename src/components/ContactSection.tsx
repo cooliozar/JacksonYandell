@@ -4,11 +4,6 @@ import './ContactSection.css'
 
 const FOLLOW_LINKS = SOCIAL_LINKS.filter(({ category }) => category === 'social')
 
-const CONTACT_EMAILS = [
-  { label: 'Booking', email: 'booking@jacksonyandell.com' },
-  { label: 'Media & Press', email: 'media@jacksonyandell.com' },
-]
-
 export default function ContactSection() {
   return (
     <section className="contact-section section" aria-label="Contact" id="contact">
@@ -21,18 +16,8 @@ export default function ContactSection() {
         <div className="contact-grid">
           <div className="contact-emails">
             <h3 className="contact-subtitle">Get in Touch</h3>
-            {CONTACT_EMAILS.map(({ label, email }) => (
-              <div key={email} className="contact-email-row">
-                <span className="contact-email-label">{label}</span>
-                <a
-                  href={`mailto:${email}`}
-                  className="contact-email-link"
-                  aria-label={email}
-                >
-                  {email}
-                </a>
-              </div>
-            ))}
+            <p>For booking and press inquiries, find Jackson Yandell on their official social channels.</p>
+            <a className="contact-channel-link" href="https://linktr.ee/jacksonyandell">Jackson Yandell on Linktree</a>
           </div>
 
           <div className="contact-social">

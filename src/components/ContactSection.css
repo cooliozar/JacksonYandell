@@ -17,21 +17,7 @@
   margin-bottom: 1.5rem;
 }
 
-.contact-email-row {
-  display: flex;
-  flex-direction: column;
-  gap: 0.25rem;
-  margin-bottom: 1.5rem;
-}
-
-.contact-email-label {
-  font-size: 0.6875rem;
-  letter-spacing: 0.15em;
-  text-transform: uppercase;
-  color: #ddc081;
-}
-
-.contact-email-link {
+.contact-channel-link {
   color: var(--color-silver);
   text-decoration: none;
   font-size: 0.9375rem;
@@ -43,7 +29,7 @@
   overflow-wrap: anywhere;
 }
 
-.contact-email-link:hover {
+.contact-channel-link:hover {
   color: var(--color-gold);
   border-bottom-color: rgba(180, 150, 80, 0.4);
 }

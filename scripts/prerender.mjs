@@ -3,6 +3,7 @@ import { dirname, resolve } from 'node:path'
 
 try {
   const { INDEXABLE_PATHS, ROBOTS, render, renderSitemap } = await import('../dist-ssr/entry-server.js')
+  const preview = process.env.VERCEL_ENV === 'preview'
   const template = await readFile('dist/index.html', 'utf8')
 
   const headMarker = /<!-- site-metadata -->[\s\S]*?<!-- \/site-metadata -->/
@@ -13,7 +14,9 @@ try {
   async function writePage(pathname, outputFile) {
     const { head, body } = render(pathname)
     const html = template
-      .replace(headMarker, () => head)
+      .replace(headMarker, () => preview && pathname !== '/404'
+        ? head + '\n<meta name="robots" content="noindex, nofollow" />'
+        : head)
       .replace('<div id="root"></div>', () => `<div id="root">${body}</div>`)
     const file = resolve('dist', outputFile)
     await mkdir(dirname(file), { recursive: true })
@@ -23,7 +26,7 @@ try {
   await Promise.all([
     ...INDEXABLE_PATHS.map((path) => writePage(path, path === '/' ? 'index.html' : `${path.slice(1)}.html`)),
     writePage('/404', '404.html'),
-    writeFile('dist/robots.txt', ROBOTS),
+    writeFile('dist/robots.txt', preview ? 'User-agent: *\nDisallow: /\n' : ROBOTS),
     writeFile('dist/sitemap.xml', renderSitemap(INDEXABLE_PATHS)),
   ])
   console.log(`Prerendered ${INDEXABLE_PATHS.length} indexable pages and the 404 page.`)

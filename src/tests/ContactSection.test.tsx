@@ -8,12 +8,11 @@ describe('ContactSection', () => {
     expect(screen.getByRole('region', { name: /contact/i })).toBeInTheDocument()
   })
 
-  it.each([
-    'booking@jacksonyandell.com',
-    'media@jacksonyandell.com',
-  ])('links directly to %s', (address) => {
+  it('routes inquiries to the official contact channels', () => {
     render(<ContactSection />)
-    expect(screen.getByRole('link', { name: address })).toHaveAttribute('href', `mailto:${address}`)
+    expect(screen.getByRole('link', { name: 'Jackson Yandell on Linktree' }))
+      .toHaveAttribute('href', 'https://linktr.ee/jacksonyandell')
+    expect(document.querySelector('a[href^="mailto:"]')).toBeNull()
   })
 
   it.each([

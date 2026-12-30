@@ -18,3 +18,16 @@
   color: #b4ad9f;
   font-size: .82rem;
 }
+
+.footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem 1.5rem;
+  margin-top: .6rem;
+  color: #e3ccb1;
+  font-size: .9rem;
+}
+.footer-links a {
+  text-decoration: underline;
+  text-underline-offset: .22em;
+}

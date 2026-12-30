@@ -44,6 +44,21 @@ export function renderHead(page: SitePage) {
     return `<title>Page not found | ${ARTIST.name}</title>\n<meta name="robots" content="noindex" />`
   }
 
+  if (page.kind === 'privacy') {
+    const title = 'Privacy | Jackson Yandell'
+    const url = ARTIST.site + '/privacy'
+    const description = 'How the Jackson Yandell website handles visitor information.'
+    return [
+      `<title>${title}</title>`,
+      `<meta name="description" content="${description}" />`,
+      `<link rel="canonical" href="${url}" />`,
+      `<meta property="og:title" content="${title}" />`,
+      `<meta property="og:description" content="${description}" />`,
+      `<meta property="og:url" content="${url}" />`,
+      `<meta property="og:image" content="${ARTIST.site}${FEATURED_RELEASE.artwork.src}" />`,
+    ].join('\n')
+  }
+
   const isHome = page.kind === 'home'
   const release = isHome ? FEATURED_RELEASE : page.release
   const date = formatReleaseDate(release.releaseDate)

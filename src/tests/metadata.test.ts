@@ -15,7 +15,8 @@ describe('Static page metadata', () => {
   it('uses production URLs and includes only indexable pages in the sitemap', () => {
     expect(renderHead(getPage('/'))).toContain('"@type":"MusicGroup"')
     const sitemap = renderSitemap(INDEXABLE_PATHS)
-    expect(sitemap.match(/<loc>/g)).toHaveLength(10)
+    expect(sitemap.match(/<loc>/g)).toHaveLength(11)
+    expect(sitemap).toContain('https://www.jacksonyandell.com/privacy')
     expect(sitemap).not.toContain('/404')
     expect(renderHead(getPage('/missing'))).toContain('content="noindex"')
   })

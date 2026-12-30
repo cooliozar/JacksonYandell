@@ -7,6 +7,10 @@ export default function Footer() {
       <div className="footer-inner">
         <div className="footer-rule" aria-hidden="true" />
         <p className="footer-copy">© {ARTIST.name}. All rights reserved.</p>
+        <nav aria-label="Footer" className="footer-links">
+          <a href={ARTIST.studioSite}>JAMusicArt Studios</a>
+          <a href="/privacy">Privacy</a>
+        </nav>
       </div>
     </footer>
   )

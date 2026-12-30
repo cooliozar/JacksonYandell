@@ -20,9 +20,9 @@ export default function AboutSection() {
         <figure className="artist-photo art-frame" id="photos">
           <img
             src="/artwork/jackson-yandell.webp"
-            alt="Chris Jackson and Jay Yandell seated on a red sofa"
-            width={400}
-            height={400}
+            alt="Chris Jackson and Jay Yandell seated together on a lounge bench"
+            width={1200}
+            height={900}
             loading="lazy"
             decoding="async"
           />
