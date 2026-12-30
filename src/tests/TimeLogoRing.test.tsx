@@ -52,6 +52,15 @@ describe('TimeLogoRing', () => {
     expect(ticks.length).toBe(60)
   })
 
+  it('serializes ring positions at a stable precision for hydration', () => {
+    const { container } = render(<TimeLogoRing />)
+    for (const tick of container.querySelectorAll('.ring-tick')) {
+      for (const axis of ['x1', 'x2', 'y1', 'y2']) {
+        expect(tick.getAttribute(axis)).toMatch(/^\d+\.\d{4}$/)
+      }
+    }
+  })
+
   it('renders major tick marks at each hour position', () => {
     const { container } = render(<TimeLogoRing />)
     const majorTicks = container.querySelectorAll('.ring-tick--major')
