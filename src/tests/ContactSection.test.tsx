@@ -22,9 +22,9 @@ describe('ContactSection', () => {
     ).toBeInTheDocument()
   })
 
-  it('renders Spotify social link', () => {
+  it('renders Threads social link', () => {
     render(<ContactSection />)
-    expect(screen.getByRole('link', { name: /spotify/i })).toBeInTheDocument()
+    expect(screen.getByRole('link', { name: /threads/i })).toBeInTheDocument()
   })
 
   it('renders Instagram social link', () => {

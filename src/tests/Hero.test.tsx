@@ -1,67 +1,49 @@
 import { render, screen } from '@testing-library/react'
 import { describe, it, expect } from 'vitest'
 import Hero from '../components/Hero'
+import { FEATURED_RELEASE, releasePath } from '../data/releases'
 
 describe('Hero', () => {
-  it('renders the hero section', () => {
+  it('features The Last Night with the approved artwork and release date', () => {
     render(<Hero />)
-    expect(screen.getByRole('region', { name: /hero/i })).toBeInTheDocument()
+    expect(screen.getByRole('region', { name: 'Featured release' })).toBeInTheDocument()
+    expect(screen.getByRole('heading', { level: 1, name: 'The Last Night' })).toBeInTheDocument()
+    expect(screen.getByAltText('The Last Night cover artwork')).toHaveAttribute('src', '/artwork/the-last-night.jpg')
+    expect(screen.getByText('December 31, 2026')).toHaveAttribute('datetime', '2026-12-31')
   })
 
-  it('renders the primary logo', () => {
+  it('links to HyperFollow and the permanent release page before confirmation', () => {
     render(<Hero />)
-    const logo = screen.getByAltText(/jackson yandell logo/i)
-    expect(logo).toBeInTheDocument()
+    expect(screen.getByRole('link', { name: /pre-save/i })).toHaveAttribute(
+      'href',
+      'https://distrokid.com/hyperfollow/jacksonyandell/the-last-night',
+    )
+    expect(screen.getByRole('link', { name: 'Release details' })).toHaveAttribute('href', releasePath(FEATURED_RELEASE))
+    expect(screen.queryByText(/out now/i)).not.toBeInTheDocument()
   })
 
-  it('renders the tagline', () => {
-    render(<Hero />)
-    expect(
-      screen.getByText(/timeless songs\. real emotion\. human connection\./i)
-    ).toBeInTheDocument()
+  it('shows the verified release-specific destination when availability is confirmed', () => {
+    const url = 'https://music.apple.com/us/album/the-last-night-single/6846916913'
+    render(
+      <Hero release={{
+        ...FEATURED_RELEASE,
+        publication: {
+          status: 'released',
+          availabilityVerifiedOn: '2026-12-31',
+          links: [{ name: 'Apple Music', url }],
+        },
+      }} />,
+    )
+    expect(screen.getByText(/out now/i)).toBeInTheDocument()
+    expect(screen.getByRole('link', { name: 'Apple Music' })).toHaveAttribute('href', url)
+    expect(screen.queryByRole('link', { name: /pre-save/i })).not.toBeInTheDocument()
   })
 
-  it('renders a Listen Now CTA button', () => {
-    render(<Hero />)
-    expect(screen.getByRole('link', { name: /listen now/i })).toBeInTheDocument()
-  })
-
-  it('renders a Watch Video CTA button', () => {
-    render(<Hero />)
-    expect(screen.getByRole('link', { name: /watch video/i })).toBeInTheDocument()
-  })
-
-  it('renders atmospheric background container', () => {
+  it('preserves the logo, atmosphere, and animated clock ring', () => {
     const { container } = render(<Hero />)
-    expect(container.querySelector('.hero-atmosphere')).toBeInTheDocument()
-  })
-
-  it('renders fog layers inside atmosphere', () => {
-    const { container } = render(<Hero />)
-    expect(container.querySelector('.hero-fog-1')).toBeInTheDocument()
-    expect(container.querySelector('.hero-fog-2')).toBeInTheDocument()
-  })
-
-  it('renders the animated time logo ring', () => {
-    const { container } = render(<Hero />)
-    expect(container.querySelector('[data-testid="time-ring"]')).toBeInTheDocument()
-  })
-
-  it('renders Roman numeral XII in the hero', () => {
-    render(<Hero />)
-    const xiiElements = screen.getAllByText('XII')
-    expect(xiiElements.length).toBeGreaterThanOrEqual(1)
-  })
-
-  it('hero main logo is still rendered with the ring present', () => {
-    render(<Hero />)
-    const logo = screen.getByAltText(/jackson yandell logo/i)
-    expect(logo).toBeInTheDocument()
-  })
-
-  it('CTA buttons still render alongside the time ring', () => {
-    render(<Hero />)
-    expect(screen.getByRole('link', { name: /listen now/i })).toBeInTheDocument()
-    expect(screen.getByRole('link', { name: /watch video/i })).toBeInTheDocument()
+    expect(screen.getByAltText('Jackson Yandell Logo')).toBeInTheDocument()
+    expect(screen.getByTestId('time-ring')).toBeInTheDocument()
+    expect(container.querySelector('.hero-atmosphere .hero-fog-1')).toBeInTheDocument()
+    expect(container.querySelector('.hero-atmosphere .hero-fog-2')).toBeInTheDocument()
   })
 })

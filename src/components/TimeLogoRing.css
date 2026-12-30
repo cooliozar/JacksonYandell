@@ -1,7 +1,7 @@
 /* ─── Time Logo Ring ─────────────────────────────────────────────────────── */
 /*
   Architecture:
-  - SVG overlays the hero logo at the same dimensions (min(640px, 88vw) square)
+  - SVG overlays the hero logo at the same dimensions
   - Base ring at r=290 with 60 tick marks materialises on load
   - Two sweep arcs (trail + head) animate counter-clockwise over 4 s
   - 12 Roman numerals: dim base always visible, gold glow layer flashes with
@@ -15,11 +15,16 @@
   top: 50%;
   left: 50%;
   transform: translate(-50%, -50%);
-  width: min(640px, 88vw);
-  height: min(640px, 88vw);
+  width: 100%;
+  height: 100%;
   pointer-events: none;
   z-index: 2;
   overflow: visible;
+}
+
+.ring-base,
+.ring-tick {
+  vector-effect: non-scaling-stroke;
 }
 
 /* ─── Base Ring & Ticks — fade in on load ─── */

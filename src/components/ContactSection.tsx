@@ -2,6 +2,8 @@ import SocialLinks from './SocialLinks'
 import { SOCIAL_LINKS } from '../data/socialLinks'
 import './ContactSection.css'
 
+const FOLLOW_LINKS = SOCIAL_LINKS.filter(({ category }) => category === 'social')
+
 const CONTACT_EMAILS = [
   { label: 'Booking', email: 'booking@jacksonyandell.com' },
   { label: 'Media & Press', email: 'media@jacksonyandell.com' },
@@ -35,7 +37,7 @@ export default function ContactSection() {
 
           <div className="contact-social">
             <h3 className="contact-subtitle">Follow Along</h3>
-            <SocialLinks links={SOCIAL_LINKS} className="contact-social-links" />
+            <SocialLinks links={FOLLOW_LINKS} className="contact-social-links" />
           </div>
         </div>
       </div>

@@ -2,7 +2,7 @@ import type { SocialLink } from '../data/socialLinks'
 import './SocialLinks.css'
 
 interface SocialLinksProps {
-  links: SocialLink[]
+  links: readonly SocialLink[]
   className?: string
 }
 

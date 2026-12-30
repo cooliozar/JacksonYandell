@@ -1,5 +1,116 @@
-/* App-level layout — component styles live in their own CSS files */
-
 main {
   flex: 1;
+}
+
+.eyebrow {
+  color: #ddc081;
+  font-size: .75rem;
+  font-weight: 600;
+  letter-spacing: .2em;
+  text-transform: uppercase;
+}
+
+.release-status {
+  margin: 0 0 1.45rem;
+  color: #d0c6b3;
+  font-size: .95rem;
+}
+
+.release-status span {
+  margin-inline: .2rem;
+  color: var(--color-gold);
+}
+
+.release-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .65rem;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .7rem;
+  min-height: 46px;
+  padding: .7rem 1rem;
+  text-align: center;
+  text-decoration: none;
+  border: 1px solid transparent;
+  font-size: .73rem;
+  font-weight: 650;
+  letter-spacing: .09em;
+  text-transform: uppercase;
+  transition: background .2s ease, color .2s ease, border-color .2s ease;
+}
+
+.btn--primary {
+  background: #ddc081;
+  color: #15110a;
+}
+
+.btn--primary:hover {
+  background: #f2daad;
+}
+
+.btn--secondary {
+  color: #e3ded5;
+  border-color: #b9ab905c;
+}
+
+.btn--secondary:hover {
+  border-color: #ddc081;
+  color: #ddc081;
+}
+
+.skip-link {
+  position: fixed;
+  inset: .5rem auto auto .5rem;
+  z-index: 102;
+  padding: .6rem 1rem;
+  transform: translateY(-150%);
+  color: #15110a;
+  background: #ddc081;
+}
+
+.skip-link:focus {
+  transform: translateY(0);
+}
+
+[id] {
+  scroll-margin-top: 5.25rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *, *::before, *::after {
+    transition-duration: 0s !important;
+  }
+}
+
+.studio-section {
+  background: #101011;
+  border-top: 1px solid var(--border);
+}
+
+.studio-card {
+  display: flex;
+  align-items: center;
+  gap: clamp(1rem, 4vw, 2.25rem);
+  border: 1px solid var(--border);
+  background: #161516;
+}
+
+.studio-card img {
+  width: clamp(5.5rem, 21vw, 10rem);
+  height: auto;
+}
+
+.studio-card h3 {
+  margin-top: .4rem;
+  font-size: clamp(1.35rem, 4vw, 2.4rem);
+  font-weight: 400;
 }

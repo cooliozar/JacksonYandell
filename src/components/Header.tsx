@@ -1,69 +1,68 @@
-import { useState, useEffect } from 'react'
-import logo from '../assets/images/JacksonYandellLogo.png'
+import { useEffect, useRef, useState } from 'react'
+import logo from '../assets/images/JacksonYandellLogo.webp'
 import './Header.css'
 
 const NAV_LINKS = [
   { label: 'Music', href: '#music' },
-  { label: 'About', href: '#about' },
-  { label: 'Photos', href: '#photos' },
   { label: 'Videos', href: '#videos' },
+  { label: 'About', href: '#about' },
+  { label: 'Studio', href: '#studio' },
   { label: 'Contact', href: '#contact' },
 ]
 
-export default function Header() {
+export default function Header({ home = true }: { home?: boolean }) {
   const [scrolled, setScrolled] = useState(false)
   const [menuOpen, setMenuOpen] = useState(false)
+  const toggle = useRef<HTMLButtonElement>(null)
 
   useEffect(() => {
     const handleScroll = () => setScrolled(window.scrollY > 40)
+    handleScroll()
     window.addEventListener('scroll', handleScroll, { passive: true })
     return () => window.removeEventListener('scroll', handleScroll)
   }, [])
 
-  const handleNavClick = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
-    e.preventDefault()
-    const target = document.querySelector(href)
-    if (target) {
-      target.scrollIntoView({ behavior: 'smooth' })
+  useEffect(() => {
+    if (!menuOpen) return
+    const closeOnEscape = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        setMenuOpen(false)
+        toggle.current?.focus()
+      }
     }
-    setMenuOpen(false)
-  }
+    window.addEventListener('keydown', closeOnEscape)
+    return () => window.removeEventListener('keydown', closeOnEscape)
+  }, [menuOpen])
 
   return (
-    <header className={`site-header${scrolled ? ' site-header--scrolled' : ''}`} role="banner">
+    <header className={`site-header${scrolled ? ' site-header--scrolled' : ''}`}>
       <div className="header-inner">
-        <a href="#" className="header-brand" aria-label="Jackson Yandell — Home">
-          <img
-            src={logo}
-            alt="Jackson Yandell"
-            className="brand-logo"
-            width={32}
-            height={32}
-          />
+        <a href="/" className="header-brand" aria-label="Jackson Yandell — Home">
+          <img src={logo} alt="" className="brand-logo" width={42} height={42} />
           <span className="brand-name">Jackson Yandell</span>
         </a>
 
         <button
+          type="button"
+          ref={toggle}
           className={`nav-toggle${menuOpen ? ' nav-toggle--open' : ''}`}
           aria-label="Toggle navigation"
+          aria-controls="site-nav"
           aria-expanded={menuOpen}
-          onClick={() => setMenuOpen((v) => !v)}
+          onClick={() => setMenuOpen((value) => !value)}
         >
-          <span />
-          <span />
-          <span />
+          <span /><span /><span />
         </button>
 
         <nav
+          id="site-nav"
           className={`site-nav${menuOpen ? ' site-nav--open' : ''}`}
           aria-label="Main navigation"
         >
           <ul role="list">
             {NAV_LINKS.map(({ label, href }) => (
               <li key={href}>
-                <a href={href} onClick={(e) => handleNavClick(e, href)}>
-                  {label}
-                </a>
+                <a href={home ? href : `/${href}`} onClick={() => setMenuOpen(false)}>{label}</a>
               </li>
             ))}
           </ul>

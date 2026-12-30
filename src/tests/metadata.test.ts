@@ -1,0 +1,21 @@
+import { describe, expect, it } from 'vitest'
+import { renderHead, renderSitemap } from '../data/metadata'
+import { getPage, INDEXABLE_PATHS } from '../data/routes'
+
+describe('Static page metadata', () => {
+  it('returns the canonical, approved artwork, and recording schema for the featured single', () => {
+    const head = renderHead(getPage('/releases/the-last-night'))
+    expect(head).toContain('<link rel="canonical" href="https://www.jacksonyandell.com/releases/the-last-night" />')
+    expect(head).toContain('property="og:image" content="https://www.jacksonyandell.com/artwork/the-last-night.jpg"')
+    expect(head).toContain('"@type":"MusicRecording"')
+    expect(head).not.toContain('"datePublished"')
+  })
+
+  it('uses production URLs and includes only indexable pages in the sitemap', () => {
+    expect(renderHead(getPage('/'))).toContain('"@type":"MusicGroup"')
+    const sitemap = renderSitemap(INDEXABLE_PATHS)
+    expect(sitemap.match(/<loc>/g)).toHaveLength(10)
+    expect(sitemap).not.toContain('/404')
+    expect(renderHead(getPage('/missing'))).toContain('content="noindex"')
+  })
+})

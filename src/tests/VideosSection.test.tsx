@@ -2,7 +2,7 @@ import { render, screen } from '@testing-library/react'
 import { describe, it, expect } from 'vitest'
 import VideosSection from '../components/VideosSection'
 
-const DEATH_PERCEPTION_URL = 'https://youtu.be/JHPovC2WNhU?si=ldB8VW6AeMNlFao7'
+const DEATH_PERCEPTION_URL = 'https://www.youtube.com/watch?v=JHPovC2WNhU'
 
 describe('VideosSection', () => {
   it('renders the videos section', () => {
@@ -35,13 +35,13 @@ describe('VideosSection', () => {
 
   it('Death Perception video card renders a thumbnail image', () => {
     const { container } = render(<VideosSection />)
-    const dpCard = container.querySelector('.video-card')
+    const dpCard = container.querySelectorAll('.video-card')[1]
     expect(dpCard?.querySelector('img')).toBeInTheDocument()
   })
 
   it('Death Perception thumbnail has descriptive alt text', () => {
     const { container } = render(<VideosSection />)
-    const dpCard = container.querySelector('.video-card')
+    const dpCard = container.querySelectorAll('.video-card')[1]
     const img = dpCard?.querySelector('img')
     expect(img).toBeInTheDocument()
     const alt = img?.getAttribute('alt') ?? ''
@@ -51,14 +51,14 @@ describe('VideosSection', () => {
 
   it('Death Perception thumbnail is top-framed to keep the title visible', () => {
     const { container } = render(<VideosSection />)
-    const dpCard = container.querySelector('.video-card')
+    const dpCard = container.querySelectorAll('.video-card')[1]
     const img = dpCard?.querySelector('img')
     expect(img).toHaveClass('video-thumbnail-img--top')
   })
 
   it('Death Perception card has a play button overlay', () => {
     const { container } = render(<VideosSection />)
-    const dpCard = container.querySelector('.video-card')
+    const dpCard = container.querySelectorAll('.video-card')[1]
     expect(dpCard?.querySelector('.video-play-btn')).toBeInTheDocument()
   })
 })
