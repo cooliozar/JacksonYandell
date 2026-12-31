@@ -102,8 +102,15 @@ export const RELEASES: readonly Release[] = [
     ],
     metadataVerifiedOn: verifiedOn,
     publication: {
-      status: 'pre-release',
-      preSaveUrl: 'https://distrokid.com/hyperfollow/jacksonyandell/the-last-night',
+      status: 'released',
+      availabilityVerifiedOn: '2026-12-31',
+      links: [
+        spotify('4sJu5KczE58VnE2LRI61mL'),
+        apple('the-last-night-single/6846916913'),
+        amazon('B0HVZ7DDKJ'),
+        youtubeMusic('MPREb_QXz9LiCsi4L'),
+        { name: 'HyperFollow', url: 'https://distrokid.com/hyperfollow/jacksonyandell/the-last-night' },
+      ],
     },
   },
   single('we-are-one', 'We Are One', '2026-10-17', [

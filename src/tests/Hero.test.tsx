@@ -11,33 +11,23 @@ describe('Hero', () => {
     expect(screen.getByAltText('The Last Night cover artwork')).toHaveAttribute('src', '/artwork/the-last-night.jpg')
     const date = screen.getByText('December 31, 2026')
     expect(date).toHaveAttribute('datetime', '2026-12-31')
-    expect(date.parentElement).toHaveTextContent(/^Coming December 31, 2026$/)
+    expect(date.parentElement).toHaveTextContent(/^Out Now \/ December 31, 2026$/)
   })
 
   it('links to HyperFollow and the permanent release page before confirmation', () => {
-    render(<Hero />)
-    expect(screen.getByRole('link', { name: /pre-save/i })).toHaveAttribute(
-      'href',
-      'https://distrokid.com/hyperfollow/jacksonyandell/the-last-night',
-    )
+    const preSaveUrl = 'https://distrokid.com/hyperfollow/jacksonyandell/the-last-night'
+    render(<Hero release={{ ...FEATURED_RELEASE, publication: { status: 'pre-release', preSaveUrl } }} />)
+    expect(screen.getByRole('link', { name: /pre-save/i })).toHaveAttribute('href', preSaveUrl)
+    expect(screen.getByText('December 31, 2026').parentElement).toHaveTextContent(/^Coming December 31, 2026$/)
     expect(screen.getByRole('link', { name: 'Release details' })).toHaveAttribute('href', releasePath(FEATURED_RELEASE))
     expect(screen.queryByText(/out now/i)).not.toBeInTheDocument()
   })
 
   it('shows the verified release-specific destination when availability is confirmed', () => {
-    const url = 'https://music.apple.com/us/album/the-last-night-single/6846916913'
-    render(
-      <Hero release={{
-        ...FEATURED_RELEASE,
-        publication: {
-          status: 'released',
-          availabilityVerifiedOn: '2026-12-31',
-          links: [{ name: 'Apple Music', url }],
-        },
-      }} />,
-    )
+    render(<Hero />)
     expect(screen.getByText(/out now/i)).toBeInTheDocument()
-    expect(screen.getByRole('link', { name: 'Apple Music' })).toHaveAttribute('href', url)
+    expect(screen.getByRole('link', { name: 'Spotify' }))
+      .toHaveAttribute('href', 'https://open.spotify.com/track/4sJu5KczE58VnE2LRI61mL')
     expect(screen.queryByRole('link', { name: /pre-save/i })).not.toBeInTheDocument()
   })
 

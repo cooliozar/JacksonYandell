@@ -6,10 +6,10 @@ import ReleasePage from '../components/ReleasePage'
 import { DISCOGRAPHY, FEATURED_RELEASE, RELEASES, releasePath } from '../data/releases'
 
 describe('Music section', () => {
-  it('lists all eight published singles with official artwork and permanent detail links', () => {
+  it('lists all nine published singles with official artwork and permanent detail links', () => {
     const { container } = render(<MusicSection />)
     const catalog = within(screen.getByRole('region', { name: 'Discography' }))
-    expect(container.querySelectorAll('.album-card img')).toHaveLength(8)
+    expect(container.querySelectorAll('.album-card img')).toHaveLength(9)
     for (const release of DISCOGRAPHY) {
       expect(catalog.getByRole('link', { name: new RegExp(release.title.split(' (')[0].replace('?', '\\?'), 'i') }))
         .toHaveAttribute('href', releasePath(release))
@@ -18,15 +18,14 @@ describe('Music section', () => {
       expect(catalog.getByRole('link', { name: (name) => name.startsWith(release.title) }).querySelector('img'))
         .toHaveAttribute('src', release.artwork.src)
     }
-    expect(catalog.queryByText('The Last Night')).not.toBeInTheDocument()
     expect(catalog.queryByText('King Nightmare')).not.toBeInTheDocument()
   })
 
   it('orders recordings by newest release date', () => {
     render(<MusicSection />)
     const headings = screen.getAllByRole('heading', { level: 3 }).map((item) => item.textContent)
-    expect(headings.slice(0, 8)).toEqual([
-      'We Are One', 'Death Perception (feat. Paul Renna)', 'One More Hello', 'Smoke',
+    expect(headings.slice(0, 9)).toEqual([
+      'The Last Night', 'We Are One', 'Death Perception (feat. Paul Renna)', 'One More Hello', 'Smoke',
       'High Tide', 'What Do You Know? (GnL)', 'Hide Away', "King's Horses",
     ])
   })
@@ -53,10 +52,19 @@ describe('Music section', () => {
     expect(screen.getByText('Chris Jackson and Jay Yandell')).toBeInTheDocument()
   })
 
-  it('shows the documented credits and the campaign teaser on the upcoming single page', () => {
+  it('shows the documented credits and the campaign teaser on the released single page', () => {
     render(<ReleasePage release={FEATURED_RELEASE} />)
     expect(screen.getByRole('heading', { name: 'Credits' })).toBeInTheDocument()
-    expect(screen.getByText('December 31, 2026').parentElement).toHaveTextContent(/^Coming December 31, 2026$/)
+    expect(screen.getByText('December 31, 2026').parentElement).toHaveTextContent(/^Out Now \/ December 31, 2026$/)
+    for (const [name, href] of [
+      ['Spotify', 'https://open.spotify.com/track/4sJu5KczE58VnE2LRI61mL'],
+      ['Apple Music', 'https://music.apple.com/us/album/the-last-night-single/6846916913'],
+      ['Amazon Music', 'https://music.amazon.com/albums/B0HVZ7DDKJ'],
+      ['YouTube Music', 'https://music.youtube.com/browse/MPREb_QXz9LiCsi4L'],
+      ['HyperFollow', 'https://distrokid.com/hyperfollow/jacksonyandell/the-last-night'],
+    ]) {
+      expect(screen.getByRole('link', { name })).toHaveAttribute('href', href)
+    }
     expect(screen.getByText('Guitars')).toBeInTheDocument()
     expect(screen.getByText('Vocals')).toBeInTheDocument()
     expect(screen.getByRole('link', { name: /release teaser/i })).toHaveAttribute(
