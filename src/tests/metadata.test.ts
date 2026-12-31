@@ -9,7 +9,10 @@ describe('Static page metadata', () => {
     expect(head).toContain('<link rel="canonical" href="https://www.jacksonyandell.com/releases/the-last-night" />')
     expect(head).toContain('property="og:image" content="https://www.jacksonyandell.com/artwork/the-last-night.jpg"')
     expect(head).toContain('"@type":"MusicRecording"')
-    expect(head).not.toContain('"datePublished"')
+    expect(head).toContain('"datePublished":"2026-12-31"')
+    expect(head).toContain('"sameAs":["https://open.spotify.com/track/4sJu5KczE58VnE2LRI61mL"')
+    expect(head).toContain('Listen to The Last Night')
+    expect(head).not.toMatch(/pre-save|pre-order/i)
   })
 
   it('uses production URLs and includes only indexable pages in the sitemap', () => {
